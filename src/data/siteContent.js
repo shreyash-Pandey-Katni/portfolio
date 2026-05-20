@@ -299,7 +299,7 @@ export const howItWorks = [
 ];
 
 export const whyMe = [
-  { value: 'IBM', label: 'Day job - AI Systems Engineer' },
+  { value: 'SDE 2', label: 'Day job - Software Engineer at IBM' },
   { value: '5 yrs', label: 'building production software at scale' },
   { value: '14 days', label: 'Max website delivery - guaranteed' },
   { value: 'Zero', label: 'Outsourcing - you work directly with me' },
