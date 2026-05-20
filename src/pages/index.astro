@@ -1,0 +1,589 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import '../styles/index.css';
+import {
+  siteMeta,
+  hero,
+  services,
+  pricingWeb,
+  pricingWA,
+  pricingGBP,
+  bundle,
+  howItWorks,
+  whyMe,
+  faqs,
+  portfolio,
+} from '../data/siteContent.js';
+---
+
+<BaseLayout>
+  <Nav />
+
+  <main class="page">
+
+    <!-- ===== HERO ===== -->
+    <section class="section section--hero" id="hero">
+      <div class="shell hero">
+        <div class="hero__grid">
+          <!-- Left: Copy -->
+          <div>
+            <p class="hero__eyebrow">{hero.eyebrow}</p>
+            <h1 class="hero__headline">
+              {hero.headline}<br />
+              <span class="hero__headline--accent">{hero.headlineAccent}</span>
+            </h1>
+            <p class="hero__headline--kn">{hero.headlineKn}</p>
+
+            <p class="hero__lede">{hero.lede}</p>
+            <p class="hero__lede--kn">{hero.ledeKn}</p>
+
+            <div class="hero__actions">
+              <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="btn btn--wa">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WhatsApp · ಸಂಪರ್ಕಿಸಿ
+              </a>
+              <a href="#pricing-web" class="btn btn--outline-dark">
+                See Pricing · ಬೆಲೆ ನೋಡಿ
+              </a>
+            </div>
+
+            <!-- Mobile-only: quick service chips (desktop shows the card on the right) -->
+            <div class="hero__mobile-services">
+              {services.slice(0, 3).map((s) => (
+                <a href={s.anchor} class="hero__service-chip">
+                  <span>{s.icon}</span>
+                  <span>{s.title}</span>
+                  <span class="hero__service-chip-price">{s.from}</span>
+                </a>
+              ))}
+            </div>
+
+            <div class="hero__stats reveal-stagger">
+              {hero.stats.map((s) => (
+                <div class="hero__stat">
+                  <span class="hero__stat-value">{s.value}</span>
+                  <span class="hero__stat-label">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Right: Service card -->
+          <div class="hero__card">
+            <p class="hero__card-title">What I offer · ನಾನು ಏನು ಒದಗಿಸುತ್ತೇನೆ</p>
+            <ul class="hero__service-list">
+              {services.slice(0, 5).map((s) => (
+                <li class="hero__service-item">
+                  <span class="hero__service-icon">{s.icon}</span>
+                  <div class="hero__service-info">
+                    <div class="hero__service-name">{s.title}</div>
+                    <div class="hero__service-from">{s.from}</div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section section--light" id="services">
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">What I do · ನಾನು ಏನು ಮಾಡುತ್ತೇನೆ</p>
+          <h2 class="section__title">Six services. One person. No outsourcing.</h2>
+          <p class="section__kn">ಆರು ಸೇವೆಗಳು. ಒಬ್ಬ ವ್ಯಕ್ತಿ. ಯಾವುದೇ ಔಟ್‌ಸೋರ್ಸಿಂಗ್ ಇಲ್ಲ.</p>
+          <p class="section__sub">Everything built and delivered by me directly. You talk to the person doing the work.</p>
+        </div>
+
+        <div class="services-grid reveal-stagger">
+          {services.map((s) => (
+            <div class="service-card">
+              <div class="service-card__icon">{s.icon}</div>
+              <div>
+                <div class="service-card__title">{s.title}</div>
+                <div class="service-card__title-kn">{s.titleKn}</div>
+              </div>
+              <p class="service-card__desc">{s.desc}</p>
+              <div class="service-card__footer">
+                <div>
+                  <div class="service-card__from">{s.from}</div>
+                  <div class="service-card__days">{s.days}</div>
+                </div>
+                <a href={s.anchor} class="service-card__link">See pricing →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section class="section section--white" id="work">
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">{portfolio.eyebrow}</p>
+          <h2 class="section__title">{portfolio.title}</h2>
+          <p class="section__sub">{portfolio.sub}</p>
+          <p class="section__kn">{portfolio.subKn}</p>
+        </div>
+        <div class="portfolio-grid reveal-stagger">
+          {portfolio.items.map((item) => (
+            <div class="portfolio-card">
+              <div class="portfolio-card__header">
+                <span class="portfolio-card__icon">{item.icon}</span>
+                <div>
+                  <div class="portfolio-card__name">{item.name}</div>
+                  <div class="portfolio-card__type">{item.type}</div>
+                  <div class="portfolio-card__location">📍 {item.location}</div>
+                </div>
+              </div>
+              <ul class="portfolio-card__built">
+                {item.built.map((b) => (
+                  <li class="portfolio-card__built-item">{b}</li>
+                ))}
+              </ul>
+              <div class="portfolio-card__footer">
+                <a href={item.url} target="_blank" rel="noopener" class="portfolio-card__link">
+                  View live site →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING: WEBSITE ===== -->
+    <section class="section section--white pricing-section" id={pricingWeb.id}>
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">{pricingWeb.eyebrow}</p>
+          <h2 class="section__title">Website Packages · <span class="t-kn">{pricingWeb.eyebrowKn}</span></h2>
+          <p class="section__sub">Fast, mobile-first websites built for local businesses.</p>
+        </div>
+
+        <div class="pricing-grid reveal-stagger">
+          {pricingWeb.tiers.map((tier) => (
+            <div class={`pricing-card${tier.highlight ? ' pricing-card--highlight' : ''}`}>
+              {tier.badge && <span class="pricing-card__badge">{tier.badge}</span>}
+              <div>
+                <div class="pricing-card__name">{tier.name}</div>
+                <div class="pricing-card__price">{tier.price}</div>
+                <div class="pricing-card__days">{tier.days}</div>
+              </div>
+              <ul class="pricing-card__features">
+                {tier.features.map((f) => (
+                  <li class="pricing-card__feature">{f}</li>
+                ))}
+              </ul>
+              <div class="pricing-card__cta">
+                <a
+                  href={siteMeta.whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  class={`btn btn--${tier.highlight ? 'orange' : 'outline'}`}
+                  style="width:100%; justify-content:center;"
+                >
+                  Get started
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="pricing-note reveal">{pricingWeb.note}</div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING: WHATSAPP ===== -->
+    <section class="section section--light pricing-section" id={pricingWA.id}>
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">{pricingWA.eyebrow}</p>
+          <h2 class="section__title">WhatsApp Packages · <span class="t-kn">{pricingWA.eyebrowKn}</span></h2>
+          <p class="section__sub">Automate your appointments, reminders, and review collection on WhatsApp.</p>
+        </div>
+
+        <div class="pricing-grid reveal-stagger">
+          {pricingWA.tiers.map((tier) => (
+            <div class={`pricing-card${tier.highlight ? ' pricing-card--highlight' : ''}`}>
+              {tier.badge && <span class="pricing-card__badge">{tier.badge}</span>}
+              <div>
+                <div class="pricing-card__name">{tier.name}</div>
+                <div class="pricing-card__price">{tier.price}</div>
+                <div class="pricing-card__days">{tier.days}</div>
+              </div>
+              <ul class="pricing-card__features">
+                {tier.features.map((f) => (
+                  <li class="pricing-card__feature">{f}</li>
+                ))}
+              </ul>
+              <div class="pricing-card__cta">
+                <a
+                  href={siteMeta.whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  class={`btn btn--${tier.highlight ? 'orange' : 'outline'}`}
+                  style="width:100%; justify-content:center;"
+                >
+                  Get started
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="pricing-note reveal" style="border-left-color: var(--wa);">{pricingWA.note}</div>
+
+        <!-- Popular flows -->
+        <div class="section__header reveal" style="margin-top: 48px; margin-bottom: 16px;">
+          <p class="section__eyebrow">Popular automation flows</p>
+          <h3 class="section__title" style="font-size: 1.4rem;">Add-on flows that make the most sense</h3>
+        </div>
+
+        <div class="flows-grid reveal-stagger">
+          {pricingWA.popularFlows.map((flow) => (
+            <div class="flow-card">
+              <div class="flow-card__header">
+                <div class="flow-card__name">{flow.name}</div>
+                <div class="flow-card__price">{flow.price}</div>
+              </div>
+              <p class="flow-card__desc">{flow.desc}</p>
+              <p class="flow-card__example">{flow.example}</p>
+            </div>
+          ))}
+        </div>
+        <p class="pricing-note reveal" style="border-left-color: var(--wa); margin-top: 16px;">{pricingWA.flowNote}</p>
+      </div>
+    </section>
+
+    <!-- ===== PRICING: GBP ===== -->
+    <section class="section section--white pricing-section" id={pricingGBP.id}>
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">{pricingGBP.eyebrow}</p>
+          <h2 class="section__title">Google Business Packages · <span class="t-kn">{pricingGBP.eyebrowKn}</span></h2>
+          <p class="section__sub">Get found on Google Maps by people searching near you.</p>
+        </div>
+
+        <!-- Free audit banner -->
+        <div class="audit-banner reveal">
+          <span class="audit-banner__icon">🔍</span>
+          <div class="audit-banner__text">
+            <div class="audit-banner__title">Free 1-page audit - no commitment</div>
+            <div class="audit-banner__desc">{pricingGBP.freeAudit}</div>
+          </div>
+          <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="btn btn--wa" style="flex-shrink:0;">
+            Request free audit
+          </a>
+        </div>
+
+        <div class="pricing-grid reveal-stagger">
+          {pricingGBP.tiers.map((tier) => (
+            <div class={`pricing-card${tier.highlight ? ' pricing-card--highlight' : ''}`}>
+              {tier.badge && <span class="pricing-card__badge">{tier.badge}</span>}
+              <div>
+                <div class="pricing-card__name">{tier.name}</div>
+                <div class="pricing-card__price" style="font-size: clamp(1.4rem, 3vw, 2rem);">{tier.price}</div>
+                <div class="pricing-card__days">{tier.days}</div>
+              </div>
+              <ul class="pricing-card__features">
+                {tier.features.map((f) => (
+                  <li class="pricing-card__feature">{f}</li>
+                ))}
+              </ul>
+              <div class="pricing-card__cta">
+                <a
+                  href={siteMeta.whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  class={`btn btn--${tier.highlight ? 'orange' : 'outline'}`}
+                  style="width:100%; justify-content:center;"
+                >
+                  Get started
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUNDLE ===== -->
+    <section class="section section--light" id="bundle">
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">Best value · ಅತ್ಯುತ್ತಮ ಮೌಲ್ಯ</p>
+          <h2 class="section__title">Get everything together. Save more.</h2>
+        </div>
+
+        <div class="bundle-card reveal">
+          <div>
+            <p class="bundle-card__eyebrow">Bundle Deal</p>
+            <h3 class="bundle-card__name">{bundle.name}</h3>
+            <p class="bundle-card__name-kn">{bundle.nameKn}</p>
+            <p class="bundle-card__tagline">{bundle.tagline}</p>
+            <p style="font-family: var(--font-kn); font-size: 13px; color: rgba(241,245,249,0.45); margin-bottom: 16px;">{bundle.taglineKn}</p>
+            <ul class="bundle-card__includes">
+              {bundle.includes.map((item) => (
+                <li class="bundle-card__include-item">{item}</li>
+              ))}
+            </ul>
+            <div class="bundle-card__actions">
+              <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="btn btn--orange">
+                Get the bundle ↗
+              </a>
+              <a href="#contact" class="btn btn--outline-dark">
+                Ask a question
+              </a>
+            </div>
+          </div>
+
+          <div class="bundle-card__price-block">
+            <div class="bundle-card__original">{bundle.originalPrice}</div>
+            <div class="bundle-card__price">{bundle.price}</div>
+            <div class="bundle-card__savings">{bundle.savings}</div>
+            <div class="bundle-card__days">{bundle.days} delivery</div>
+            <p class="bundle-card__delivery-note">{bundle.deliveryNote}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section section--dark" id="how">
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">Process · ಪ್ರಕ್ರಿಯೆ</p>
+          <h2 class="section__title section__title--on-dark">Simple. Fast. No surprises.</h2>
+          <p class="section__kn section__kn--on-dark">ಸರಳ. ವೇಗ. ಯಾವುದೇ ಆಶ್ಚರ್ಯಗಳಿಲ್ಲ.</p>
+          <p class="section__sub section__sub--on-dark">I keep you in the loop at every step. You always know where things stand.</p>
+        </div>
+
+        <div class="how-grid reveal-stagger">
+          {howItWorks.map((step) => (
+            <div class="how-card">
+              <div class="how-card__step">{step.step}</div>
+              <div class="how-card__title">{step.title}</div>
+              <div class="how-card__title-kn">{step.titleKn}</div>
+              <p class="how-card__desc">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY ME ===== -->
+    <section class="section section--white" id="about">
+      <div class="shell">
+        <div class="section__header reveal">
+          <p class="section__eyebrow">Why me · ನನ್ನನ್ನೇ ಏಕೆ</p>
+          <h2 class="section__title">You're hiring an engineer, not an agency.</h2>
+          <p class="section__kn">ನೀವು ಒಬ್ಬ ಇಂಜಿನಿಯರ್‌ನನ್ನು ನೇಮಿಸುತ್ತಿದ್ದೀರಿ, ಒಂದು ಏಜೆನ್ಸಿಯನ್ನಲ್ಲ.</p>
+        </div>
+
+        <div class="why-grid reveal-stagger" style="margin-bottom: 48px;">
+          {whyMe.map((w) => (
+            <div class="why-card">
+              <div class="why-card__value">{w.value}</div>
+              <div class="why-card__label">{w.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;" class="reveal">
+          <div class="why-copy">
+            <h3 class="why-copy__heading">Bengaluru-based. Karnataka-focused.</h3>
+            <p class="why-copy__body">
+              I moved to Bengaluru from Katni and built my career here. I understand the local market -
+              restaurants in Indiranagar, salons in Koramangala, clinics in Jayanagar. The businesses I help
+              are the businesses I see every day.
+            </p>
+            <p class="why-copy__body">
+              I work as an AI Systems Engineer at IBM during the day. Freelance digital work is how I stay
+              grounded in real business problems - not just enterprise architecture.
+            </p>
+            <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="btn btn--orange">
+              Talk to me on WhatsApp
+            </a>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            {[
+              { icon: '⚡', title: 'Fast delivery', desc: 'Websites in 5–14 days. I don\'t miss deadlines.' },
+              { icon: '🔒', title: 'No lock-in', desc: 'You own everything. Code, domain, hosting - all yours.' },
+              { icon: '📞', title: 'Direct communication', desc: 'You WhatsApp me. I reply. No account managers.' },
+              { icon: '🇮🇳', title: 'India pricing, global quality', desc: 'Priced for local businesses. Built to global standards.' },
+            ].map((item) => (
+              <div style="background: var(--bg-page); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; display: flex; gap: 14px; align-items: flex-start;">
+                <span style="font-size: 22px; flex-shrink: 0;">{item.icon}</span>
+                <div>
+                  <div style="font-weight: 700; font-size: 15px; margin-bottom: 3px;">{item.title}</div>
+                  <div style="font-size: 13.5px; color: var(--text-secondary);">{item.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section--light" id="faq">
+      <div class="shell">
+        <div class="section__header reveal" style="text-align: center;">
+          <p class="section__eyebrow">FAQ · ಪ್ರಶ್ನೆಗಳು</p>
+          <h2 class="section__title">Common questions</h2>
+          <p class="section__sub" style="margin-inline: auto;">Still not sure? <a href={siteMeta.whatsapp} target="_blank" rel="noopener" style="color: var(--wa-dark); font-weight: 600;">WhatsApp me</a> and I'll answer in plain language.</p>
+        </div>
+
+        <ul class="faq-list reveal">
+          {faqs.map((faq) => (
+            <li class="faq-item">
+              <button class="faq-q" type="button">
+                {faq.q}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-a">{faq.a}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--dark" id="contact">
+      <div class="shell">
+        <div class="contact-grid">
+          <!-- Left copy -->
+          <div class="reveal">
+            <h2 class="contact-heading">Ready to get started?</h2>
+            <p class="contact-heading--kn">ಪ್ರಾರಂಭಿಸಲು ಸಿದ್ಧರಿದ್ದೀರಾ?</p>
+            <p class="contact-sub">
+              Drop me a WhatsApp message and I'll respond within a few hours.
+              No sales pitch - just a quick conversation about what you need.
+            </p>
+
+            <div class="contact-actions">
+              <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="btn btn--wa" style="font-size: 16px; padding: 14px 28px;">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WhatsApp me now · ಈಗ ಸಂಪರ್ಕಿಸಿ
+              </a>
+
+              <a href={`mailto:${siteMeta.email}?subject=Digital%20Services%20Enquiry`} class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                {siteMeta.email}
+              </a>
+
+              <div class="contact-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                {siteMeta.location}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Contact form -->
+          <form
+            class="contact-form reveal"
+            id="contact-form"
+            onsubmit="handleForm(event)"
+          >
+            <!-- Web3Forms backup: replace YOUR_WEB3FORMS_KEY with your actual key from web3forms.com -->
+            <input type="hidden" name="access_key" value="0f09801f-65dd-4150-bda7-7babe5e2cf97" />
+            <input type="hidden" name="subject" value="New enquiry from work.shreyash.co.in" />
+            <input type="hidden" name="from_name" value="Shreyash Portfolio" />
+            <div class="form-field">
+              <label class="form-label" for="name">Your name</label>
+              <input class="form-input" id="name" name="name" type="text" placeholder="Ravi Kumar / Priya Sharma" required autocomplete="name" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="business">Business name</label>
+              <input class="form-input" id="business" name="business" type="text" placeholder="Cafe Mysore / Dr. Nair's Clinic" autocomplete="organization" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="phone">WhatsApp number</label>
+              <input class="form-input" id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="service">What do you need?</label>
+              <select class="form-select" id="service" name="service">
+                <option value="">Select a service</option>
+                <option value="website">Website</option>
+                <option value="whatsapp">WhatsApp Automation</option>
+                <option value="gbp">Google Business Profile</option>
+                <option value="bundle">Digital Launchpad Bundle</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="message">Anything else? (optional)</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Tell me about your business..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--orange" style="width:100%; justify-content:center; font-size:15px;">
+              Send enquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <p class="footer__copy">
+        © {new Date().getFullYear()} Shreyash Pandey · Bengaluru, Karnataka
+      </p>
+      <div class="footer__links">
+        <a href="https://shreyash.co.in" target="_blank" rel="noopener" class="footer__link">Personal site</a>
+        <a href={siteMeta.whatsapp} target="_blank" rel="noopener" class="footer__link">WhatsApp</a>
+        <a href={`mailto:${siteMeta.email}`} class="footer__link">Email</a>
+      </div>
+    </div>
+  </footer>
+
+</BaseLayout>
+
+<script>
+  function handleForm(e: Event) {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const data = new FormData(form);
+    const name = data.get('name') as string || '';
+    const business = data.get('business') as string || '';
+    const phone = data.get('phone') as string || '';
+    const service = data.get('service') as string || '';
+    const message = data.get('message') as string || '';
+
+    // 1. Submit to Web3Forms as email backup (silent fail if key not set)
+    const accessKey = (form.querySelector('[name="access_key"]') as HTMLInputElement)?.value;
+    if (accessKey && accessKey !== 'YOUR_WEB3FORMS_KEY') {
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      }).catch(() => {/* silently fail */});
+    }
+
+    // 2. Open WhatsApp with pre-filled message
+    const text = encodeURIComponent(
+      `Hi Shreyash,\n\nName: ${name}\nBusiness: ${business}\nPhone: ${phone}\nService interested in: ${service}\n\n${message}`.trim()
+    );
+    window.open(`https://wa.me/918319717414?text=${text}`, '_blank');
+  }
+  (window as any).handleForm = handleForm;
+</script>

@@ -1,0 +1,96 @@
+---
+import { siteMeta } from '../data/siteContent.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteMeta.businessName} - Digital Services for Local Businesses`,
+  description = siteMeta.description,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, siteMeta.url).href;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteMeta.businessName,
+  description: siteMeta.description,
+  url: siteMeta.url,
+  email: siteMeta.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  founder: { '@type': 'Person', name: 'Shreyash Pandey' },
+  areaServed: ['Bengaluru', 'Karnataka', 'India'],
+  serviceType: ['Website Development', 'WhatsApp Automation', 'Google Business Profile'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_IN" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+    <!-- Google Fonts: Plus Jakarta Sans + Inter + Noto Sans Kannada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="pagewrap">
+      <slot />
+    </div>
+
+    <script>
+      // FAQ accordion
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item?.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach((el) => el.classList.remove('open'));
+          if (!isOpen) item?.classList.add('open');
+        });
+      });
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Stagger children
+      document.querySelectorAll('.reveal-stagger > *').forEach((el, i) => {
+        (el as HTMLElement).style.transitionDelay = `${i * 80}ms`;
+        el.classList.add('reveal');
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
