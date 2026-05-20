@@ -25,7 +25,7 @@ export const hero = {
   lede: 'I build websites, set up WhatsApp pipelines, and get your Google Business listing ranking - so customers find you before they find your competitor.',
   ledeKn: 'ಗ್ರಾಹಕರು ನಿಮ್ಮ ಪ್ರತಿಸ್ಪರ್ಧಿಯ ಬದಲಿಗೆ ನಿಮ್ಮನ್ನು ಕಂಡುಕೊಳ್ಳಲಿ.',
   stats: [
-    { value: '4', label: 'Bengaluru businesses live online' },
+    { value: '5 yrs', label: 'building production software systems' },
     { value: '₹9,000', label: 'starting price for a full website' },
     { value: '14 days', label: 'max. delivery for a full website' },
     { value: '100%', label: 'built & delivered by me - no outsourcing' },
@@ -300,7 +300,7 @@ export const howItWorks = [
 
 export const whyMe = [
   { value: 'IBM', label: 'Day job - AI Systems Engineer' },
-  { value: '4', label: 'Bengaluru client websites built and live' },
+  { value: '5 yrs', label: 'building production software at scale' },
   { value: '14 days', label: 'Max website delivery - guaranteed' },
   { value: 'Zero', label: 'Outsourcing - you work directly with me' },
 ];
@@ -333,16 +333,17 @@ export const faqs = [
 ];
 
 export const portfolio = {
-  eyebrow: "Work I've done · ನಾನು ಮಾಡಿದ ಕೆಲಸ",
-  title: 'Real businesses. Live websites.',
-  sub: 'Every site below is built and deployed by me for actual businesses in Bengaluru.',
-  subKn: 'ಕೆಳಗಿನ ಪ್ರತಿ ವೆಬ್‌ಸೈಟ್ ಬೆಂಗಳೂರಿನ ನಿಜವಾದ ವ್ಯಾಪಾರಗಳಿಗಾಗಿ ನಾನು ನಿರ್ಮಿಸಿ ನಿಯೋಜಿಸಿದ್ದೇನೆ.',
+  eyebrow: "Sample Work · ನಮೂನೆ ಕೆಲಸ",
+  title: "Here's what I can build.",
+  sub: 'Demo sites built for real Bengaluru healthcare businesses - to show exactly what your business can look like online. Still in talks with some of these.',
+  subKn: 'ಬೆಂಗಳೂರಿನ ನಿಜವಾದ ವ್ಯಾಪಾರಗಳಿಗಾಗಿ ನಿರ್ಮಿಸಿದ ಡೆಮೋ ಸೈಟ್‌ಗಳು - ನಿಮ್ಮ ವ್ಯಾಪಾರ ಹೇಗೆ ಕಾಣಬಹುದು ಎಂದು ತೋರಿಸಲು.',
   items: [
     {
       name: 'Swara Smilez Dental Clinic',
       type: 'Dental Clinic',
       location: 'Kumaraswamy Layout, Bengaluru',
       url: 'https://swara-smilez.netlify.app',
+      badge: 'In talks',
       built: [
         'Multilingual: English + Kannada + Hindi + Tamil',
         'Services pages + photo gallery',
@@ -356,6 +357,7 @@ export const portfolio = {
       type: 'Multi-Specialty Dental Clinic',
       location: 'Jayanagar 4th T Block, Bengaluru',
       url: 'https://samved-family-dental-clinic.netlify.app',
+      badge: 'Demo',
       built: [
         '6-doctor team profiles',
         'Before/after gallery',
@@ -369,6 +371,7 @@ export const portfolio = {
       type: 'Multi-Specialty Polyclinic',
       location: 'Kumaraswamy Layout, Bengaluru',
       url: 'https://dmc-polyclinic.netlify.app',
+      badge: 'Demo',
       built: [
         '6 departments listed',
         'Online appointment booking',
@@ -382,6 +385,7 @@ export const portfolio = {
       type: 'Diagnostic Lab',
       location: 'Kumaraswamy Layout, Bengaluru',
       url: 'https://medcheck-diagnostic.netlify.app',
+      badge: 'Demo',
       built: [
         '200+ test catalogue',
         'Home collection booking',

@@ -1010,6 +1010,32 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   font-weight: 700;
   color: var(--text);
   margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.portfolio-card__badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.portfolio-card__badge--demo {
+  background: rgba(0,0,0,0.06);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border);
+}
+
+.portfolio-card__badge--active {
+  background: rgba(249,115,22,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(249,115,22,0.25);
 }
 
 .portfolio-card__type {

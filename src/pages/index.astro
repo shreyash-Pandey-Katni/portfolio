@@ -137,7 +137,10 @@ import {
               <div class="portfolio-card__header">
                 <span class="portfolio-card__icon">{item.icon}</span>
                 <div>
-                  <div class="portfolio-card__name">{item.name}</div>
+                  <div class="portfolio-card__name">
+                    {item.name}
+                    <span class={`portfolio-card__badge portfolio-card__badge--${item.badge === 'In talks' ? 'active' : 'demo'}`}>{item.badge}</span>
+                  </div>
                   <div class="portfolio-card__type">{item.type}</div>
                   <div class="portfolio-card__location">📍 {item.location}</div>
                 </div>
@@ -149,7 +152,7 @@ import {
               </ul>
               <div class="portfolio-card__footer">
                 <a href={item.url} target="_blank" rel="noopener" class="portfolio-card__link">
-                  View live site →
+                  View demo site →
                 </a>
               </div>
             </div>
